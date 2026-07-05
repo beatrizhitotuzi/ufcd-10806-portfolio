@@ -1,0 +1,77 @@
+Comandos utilizados no Exercício 02
+## Este exercício foi realizado usando WSL (Windows Subsystem for Linux) 
+# com Ubuntu integrado no Windows 11.
+
+# 1. Preparar as pastas (Efetuado no PowerShell na pasta do curso)
+No powershell entrar na pasta do curso.
+C:\Users\beatr> cd D:\IEFP_curso\10806_
+
+Criar pasta do ex02
+D:\IEFP_curso\10806_> mkdir ex02
+
+Entrar na pasta ex02
+D:\IEFP_curso\10806_> cd ex02
+
+Transferência do arquivo dataset_oficial_2026.csv da pasta do exercício02 para a pasta ex02
+D:\IEFP_curso\10806_\ex02> Copy-Item "D:\IEFP_curso\10806_\Exercicio02\dataset_oficial_2026.csv".
+
+# 2. Criar o ficheiro de texto (na pasta do curso do ex02)
+D:\IEFP_curso\10806_\ex02> New-Item -Path "comandos_remotos.txt" -ItemType File
+
+Para anotação de comandos a ser realizados, abrir bloco de notas.
+D:\IEFP_curso\10806_\ex02> notepad comandos_remotos.txt
+
+No powershell
+# 3. Criação local do script de filtro 
+D:\IEFP_curso\10806_\ex02> New-Item -Path "limpeza_dados.sh" -ItemType File
+D:\IEFP_curso\10806_\ex02> notepad limpeza_dados.sh
+
+Bloco de notas aberto copiar o comando
+#!/bin/bash
+DATASET="dataset_oficial_2026.csv"
+echo "A iniciar limpeza do ficheiro: $DATASET"
+
+salvar e fechar
+
+No Powershell
+# 4. transferir o script e o dataset para o Ubuntu
+D:\IEFP_curso\10806_\ex02>scp limpeza_dados.sh dataset_oficial_2026.csv beatrizhitotuzi@192.168.XX.XXX:~/
+
+# 5. Aceder ao servidor remotamente via SSH
+D:\IEFP_curso\10806_\ex02> ssh beatriz@192.168.XX.XXX
+
+# 6. Editar o script no servidor remoto através de 'vim'
+Confirma a recepção do ficheiro e abre-o com o editor Vim para inspecionar o código.
+beatrizhitotuzi@ubuntuserver:~$ ls -la
+beatrizhitotuzi@ubuntuserver:~$ vim limpeza_dados.sh
+
+Dentro do 'vim' usar tecla i, e quando aparecer --INSERT -- com a seta no fim do ficheiro, adiciona uma linha com enter.
+
+grep -i "normal" "$DATASET" > registos_normais.csv
+echo "Sucesso: O ficheiro registos_normais.csv foi criado!"
+
+:wq
+
+# 7 Corrige o formato do ficheiro
+beatrizhitotuzi@ubuntuserver:~$ vim limpeza_dados.sh
+Dentro do 'vim' apenas digita:
+:set ff=unix
+:wq 
+
+# 8. Execução do script no servidor remoto
+Corre o script diretamente usando o interpretador Bash.
+beatrizhitotuzi@ubuntuserver:~$ ./limpeza_dados.sh
+
+#9. Verificação do resultado
+# Listar os ficheiros para confirmar que o script gerou os ficheiros de saída esperados.
+beatrizhitotuzi@ubuntuserver:~$ ls -la
+
+#10.Saída do servidor remoto
+beatrizhitotuzi@ubuntuserver:~$ exit
+beatrizhitotuzi@ubuntuserver:~$ exit
+
+#11.Tranferência dos arquivos (Ubunto para diretório da pasta de exercício do curso no Windows) 
+D:\IEFP_curso\10806_\ex02> scp beatrizhitotuzi@192.168.56.101:~/registos_normais.csv "D:\IEFP_curso\10806_\ex02\registos_normais.csv"
+
+12.Saída 
+PS D:\IEFP_curso\10806_\ex02> exit
